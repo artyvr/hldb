@@ -1,27 +1,16 @@
-# Запуск готового образа из Docker Hub без локальной сборки.
+# Запуск готового образа из Docker Hub без локальной сборки и без .env:
+# все настройки заданы прямо в этом файле.
 #
-#   cp .env.example .env
-#   docker compose -f docker-compose.hub.yml pull
 #   docker compose -f docker-compose.hub.yml up -d
-#
-# Образ: artyvr/hldb:<тег>. Репозиторий и тег задаются в .env:
-#   HLDB_IMAGE_REPO=artyvr/hldb
-#   HLDB_IMAGE_TAG=latest
 #
 # Для локальной сборки используйте docker-compose.yml.
 
 services:
   hldb:
-    image: ${HLDB_IMAGE_REPO:-artyvr/hldb}:${HLDB_IMAGE_TAG:-latest}
+    image: artyvr/hldb:latest
     container_name: hldb
     restart: unless-stopped
     init: true
-
-    # Файл не обязателен: значения по умолчанию уже есть в образе.
-    # Если config/variables.env существует, он переопределяет настройки.
-    env_file:
-      - path: ./config/variables.env
-        required: false
 
     environment:
       HLDB_INSTALL_DIR: /app
@@ -29,21 +18,15 @@ services:
       HLDB_HOST: 0.0.0.0
       HLDB_PORT: "80"
 
-    # Внутри контейнера приложение слушает 80; внешний порт — HLDB_HTTP_PORT.
     ports:
-      - "${HLDB_HTTP_PORT:-80}:80"
+      - "80:80"
 
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
       - ./backups:/app/backups
-      # Именованные тома сохраняют пользовательские иконки и фоны. При первом
-      # создании Docker копирует в них стандартные файлы из образа.
       - hldb-icons:/app/public/icons
       - hldb-backgrounds:/app/public/assets/images
-      # Если нужен прямой доступ к файлам с хоста, замените два тома выше на:
-      # - ./public/icons:/app/public/icons
-      # - ./public/assets/images:/app/public/assets/images
 
     # NET_RAW нужен для ICMP-проверки, NET_BIND_SERVICE — для порта 80.
     cap_add:
