@@ -1,0 +1,38 @@
+.git
+.gitignore
+.gitattributes
+.editorconfig
+.pytest_cache
+__pycache__
+*.py[cod]
+*.tar.gz
+*.tgz
+
+# Локальные секреты и настройки хоста не попадают в контекст сборки.
+.env
+.env.*
+
+# Данные и артефакты хоста не попадают в образ.
+backups
+data
+logs
+run
+
+# Для контейнера не нужны bare-metal установка, тесты и документация.
+tests
+deploy
+.github
+install.sh
+reinstall.sh
+run.sh
+readme.md
+ai-install.md
+CONTRIBUTING.md
+SECURITY.md
+LICENSE
+pyproject.toml
+
+# Служебные файлы Docker.
+Dockerfile
+.dockerignore
+docker-compose.yml

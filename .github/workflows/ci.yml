@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  tests:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Unit tests
+        run: python -m unittest discover -s tests -q
+
+      - name: Python syntax
+        run: python -m compileall -q hldb tests
+
+      - name: Shell syntax
+        run: bash -n install.sh reinstall.sh run.sh docker-entrypoint.sh
+
+      - name: Static assets sanity
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+
+          for path in Path('public/assets/css').glob('*.css'):
+              text = path.read_text(encoding='utf-8')
+              assert text.count('{') == text.count('}'), path
+
+          html = Path('public/index.html').read_text(encoding='utf-8')
+          for element in (
+              'tiles', 'toast', 'service-dialog', 'settings-dialog',
+              'confirm-dialog', 'confirm-accept', 'confirm-cancel',
+              'calendar-dialog', 'calendar-grid', 'calendar-prev',
+              'calendar-next', 'calendar-today',
+          ):
+              assert f'id="{element}"' in html, element
+
+          from json import loads
+          example = loads(Path('config/services.example.json').read_text(encoding='utf-8'))
+          assert isinstance(example.get('services'), list) and example['services'], example
+          PY
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build compact image
+        run: docker build -t hldb:ci .
+
+      - name: Smoke test
+        run: |
+          docker run -d --name hldb-ci -p 18080:80 hldb:ci
+          python - <<'PY'
+          import json
+          import time
+          import urllib.request
+
+          url = 'http://127.0.0.1:18080/api/health'
+          for _ in range(40):
+              try:
+                  with urllib.request.urlopen(url, timeout=1) as response:
+                      if json.load(response).get('status') == 'ok':
+                          break
+              except Exception:
+                  time.sleep(0.5)
+          else:
+              raise SystemExit('HLDB healthcheck failed')
+
+          with urllib.request.urlopen('http://127.0.0.1:18080/', timeout=3) as response:
+              assert response.status == 200
+          PY
+          docker stop hldb-ci

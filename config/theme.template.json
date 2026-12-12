@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "description": "Шаблон цветовой схемы HLDB. Значения defaults используются по умолчанию; пользователь может редактировать их в настройках.",
+  "defaults": {
+    "title": "Локальные сервисы",
+    "subtitle": "Панель доступа к сервисам домашней сети",
+    "showHeading": false,
+    "refreshInterval": 60,
+    "language": "ru",
+    "background": "assets/images/background.jpg",
+    "backgroundBlur": 14,
+    "themeName": "lasthorizon",
+    "theme": {
+      "bg": "#0c0b0c",
+      "bgDeep": "#080708",
+      "surface": "#201b1e",
+      "surfaceSolid": "#0c0b0c",
+      "text": "#fafcfb",
+      "muted": "#797b80",
+      "border": "#d6d3de",
+      "accent": "#b59790",
+      "accent2": "#a5a0b6",
+      "online": "#87a9b0",
+      "offline": "#c38b7b",
+      "checking": "#e2c1b8"
+    }
+  },
+  "colors": [
+    { "key": "bg", "label": "Основной фон", "default": "#0c0b0c", "hint": "Фон страницы" },
+    { "key": "bgDeep", "label": "Глубокий фон", "default": "#080708", "hint": "Слой под фоном" },
+    { "key": "surface", "label": "Поверхность", "default": "#201b1e", "hint": "Плитки и панели" },
+    { "key": "surfaceSolid", "label": "Плотная поверхность", "default": "#0c0b0c", "hint": "Диалоги" },
+    { "key": "text", "label": "Текст", "default": "#fafcfb", "hint": "Основной цвет текста" },
+    { "key": "muted", "label": "Приглушённый текст", "default": "#797b80", "hint": "Описания и подписи" },
+    { "key": "border", "label": "Границы", "default": "#d6d3de", "hint": "Основа для полупрозрачных рамок" },
+    { "key": "accent", "label": "Акцент", "default": "#b59790", "hint": "Кнопки, подсветка, эффекты" },
+    { "key": "accent2", "label": "Второй акцент", "default": "#a5a0b6", "hint": "Дополнительный градиент" },
+    { "key": "online", "label": "Онлайн", "default": "#87a9b0", "hint": "Индикатор доступности" },
+    { "key": "offline", "label": "Недоступен", "default": "#c38b7b", "hint": "Индикатор ошибки" },
+    { "key": "checking", "label": "Проверка", "default": "#e2c1b8", "hint": "Индикатор проверки" }
+  ]
+}

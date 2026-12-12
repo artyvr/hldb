@@ -1,0 +1,39 @@
+@keyframes drift-one {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(9vw, 7vh, 0) scale(1.15); }
+}
+
+@keyframes drift-two {
+  from { transform: translate3d(0, 0, 0) scale(1.1); }
+  to { transform: translate3d(-8vw, -9vh, 0) scale(.95); }
+}
+
+@keyframes tile-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(14px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes blink { 50% { opacity: .25; } }
+
+@keyframes soft-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(181, 151, 144, .55); }
+  70% { box-shadow: 0 0 0 9px rgba(181, 151, 144, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(181, 151, 144, 0); }
+}
+
+@keyframes status-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(135, 169, 176, .55); }
+  70% { box-shadow: 0 0 0 7px rgba(135, 169, 176, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(135, 169, 176, 0); }
+}

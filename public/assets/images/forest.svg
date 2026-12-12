@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1a16"/>
+      <stop offset="0.55" stop-color="#17342a"/>
+      <stop offset="1" stop-color="#0a1712"/>
+    </linearGradient>
+    <radialGradient id="light" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#b4d98a" stop-opacity="0.7"/>
+      <stop offset="1" stop-color="#b4d98a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moss" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4f8d6b" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#4f8d6b" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="45"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <g filter="url(#blur)">
+    <ellipse cx="380" cy="120" rx="480" ry="300" fill="url(#light)"/>
+    <ellipse cx="1240" cy="480" rx="520" ry="320" fill="url(#moss)"/>
+  </g>
+  <g fill="#08130f" opacity="0.9">
+    <path d="M120 900 L180 300 L240 900Z"/><path d="M300 900 L360 420 L420 900Z"/>
+    <path d="M520 900 L570 250 L620 900Z"/><path d="M760 900 L810 380 L860 900Z"/>
+    <path d="M1010 900 L1060 220 L1110 900Z"/><path d="M1250 900 L1310 340 L1370 900Z"/>
+    <path d="M1450 900 L1500 400 L1560 900Z"/>
+  </g>
+  <path d="M0 760 Q 320 700 640 770 T 1280 750 T 1600 770 V900 H0Z" fill="#060f0c"/>
+</svg>

@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Виртуальные окружения (проект работает без них)
+.venv/
+venv/
+env/
+
+# Runtime-данные: создаются install.sh / docker-entrypoint.sh
+data/services.json
+data/settings.json
+!data/.gitkeep
+config/server.json
+config/server.default.json
+deploy/hldb.service
+!deploy/hldb.service.in
+
+# Загруженные пользователем фоны (создаются через интерфейс)
+public/assets/images/upload-*
+
+# Логи, PID и резервные копии
+logs/*.log
+logs/stdout.log
+run/*.pid
+backups/*
+!backups/.gitkeep
+
+# Локальные секреты и переопределения
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+*.pem
+*.key
+
+# Архивы, дистрибутивы и файлы ОС
+*.tar.gz
+*.tgz
+*.zip
+dist/
+downloads/
+.DS_Store
+Thumbs.db
+
+# Редакторы и временные файлы
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Инструменты разработки, не нужные приложению
+node_modules/

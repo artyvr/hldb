@@ -1,0 +1,73 @@
+/* Палитра по умолчанию: github.com/HANCORE-linux/omarchy-lasthorizon-theme.
+   Значения переопределяются из data/settings.json скриптом theme.js. */
+:root {
+  color-scheme: dark;
+
+  --bg: #0c0b0c;
+  --bg-deep: #080708;
+  --surface-base: #201b1e;
+  --surface-solid: rgba(12, 11, 12, .97);
+  --text: #fafcfb;
+  --muted: #797b80;
+  --border: rgba(214, 211, 222, .12);
+  --border-hover: rgba(181, 151, 144, .5);
+
+  --accent: #b59790;
+  --accent-hover: #c9aca5;
+  --accent-soft: rgba(181, 151, 144, .13);
+  --accent-strong: rgba(181, 151, 144, .92);
+  --accent-2: #a5a0b6;
+  --accent-line: rgba(181, 151, 144, .38);
+  --accent-line-mid: rgba(181, 151, 144, .45);
+  --accent-line-strong: rgba(181, 151, 144, .65);
+  --accent-tint: rgba(181, 151, 144, .22);
+  --accent-tint-soft: rgba(181, 151, 144, .12);
+  --accent-focus: rgba(181, 151, 144, .62);
+
+  --online: #87a9b0;
+  --offline: #c38b7b;
+  --checking: #e2c1b8;
+
+  --surface: rgba(32, 27, 30, .55);
+  --surface-hover: rgba(181, 151, 144, .14);
+  --surface-input: rgba(32, 27, 30, .72);
+  --scrim: rgba(12, 11, 12, .42);
+  --scrim-strong: rgba(8, 7, 8, .72);
+
+  --blob-one: #b59790;
+  --blob-two: #6b5e73;
+  --grid-line: rgba(250, 252, 251, .035);
+  --background-image: url("/assets/images/background.jpg");
+
+  --icon-bg: rgba(32, 27, 30, .65);
+  --icon-border: rgba(214, 211, 222, .09);
+  --online-glow: rgba(135, 169, 176, .7);
+  --accent2-glow: rgba(165, 160, 182, .75);
+  --toast-bg: rgba(12, 11, 12, .94);
+  --toast-shadow: rgba(0, 0, 0, .4);
+  --input-placeholder: #66606a;
+
+  --shadow: rgba(8, 7, 8, .3);
+  --shadow-hover: rgba(8, 7, 8, .46);
+  --tile-top: rgba(181, 151, 144, .13);
+  --tile-base: rgba(32, 27, 30, .58);
+  --tile-top-hover: rgba(181, 151, 144, .19);
+  --tile-base-hover: rgba(32, 27, 30, .66);
+  --tile-ring: rgba(181, 151, 144, .1);
+  --tile-glow: rgba(181, 151, 144, .2);
+  --tile-shine: rgba(226, 193, 184, .1);
+  --danger-soft: rgba(195, 139, 123, .06);
+  --danger-border: rgba(195, 139, 123, .4);
+  --checking-soft: rgba(226, 193, 184, .1);
+  --checking-border: rgba(226, 193, 184, .22);
+  --online-soft: rgba(135, 169, 176, .12);
+  --online-border: rgba(135, 169, 176, .26);
+  --offline-soft: rgba(195, 139, 123, .11);
+  --offline-border: rgba(195, 139, 123, .24);
+  --primary-text: #0c0b0c;
+
+  --radius: 20px;
+  --radius-sm: 11px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --tile-delay-step: 70ms;
+}

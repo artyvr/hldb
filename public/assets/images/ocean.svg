@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#062b3a"/>
+      <stop offset="0.5" stop-color="#0a4459"/>
+      <stop offset="1" stop-color="#03151f"/>
+    </linearGradient>
+    <radialGradient id="shaft" cx="0.5" cy="0" r="1">
+      <stop offset="0" stop-color="#7fdbe0" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#7fdbe0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coral" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#d98a83" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#d98a83" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="36"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sea)"/>
+  <g filter="url(#blur)">
+    <ellipse cx="520" cy="120" rx="420" ry="520" fill="url(#shaft)"/>
+    <ellipse cx="1260" cy="620" rx="380" ry="260" fill="url(#coral)"/>
+  </g>
+  <g fill="#bff5f2" opacity="0.28">
+    <circle cx="240" cy="150" r="3"/><circle cx="310" cy="260" r="2"/>
+    <circle cx="430" cy="120" r="2"/><circle cx="900" cy="220" r="3"/>
+    <circle cx="1100" cy="120" r="2"/><circle cx="1380" cy="300" r="2"/>
+  </g>
+  <path d="M0 700 Q 280 640 560 700 T 1120 690 T 1600 710 V900 H0Z" fill="#041d2a" opacity="0.8"/>
+  <path d="M0 810 Q 360 760 720 820 T 1600 800 V900 H0Z" fill="#020e16"/>
+</svg>

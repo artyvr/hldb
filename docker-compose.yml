@@ -1,0 +1,48 @@
+services:
+  hldb:
+    build:
+      context: .
+    image: hldb:latest
+    container_name: hldb
+    restart: unless-stopped
+    init: true
+
+    # Переменные берутся из единого файла проекта (остальные значения можно
+    # переопределить здесь или через переменные окружения).
+    env_file:
+      - ./config/variables.env
+    environment:
+      HLDB_INSTALL_DIR: /app
+      HLDB_CONFIG: /app/config/variables.env
+      HLDB_HOST: 0.0.0.0
+      HLDB_PORT: "80"
+
+    # Внутри контейнера приложение всегда слушает 80; порт на хосте — HLDB_HTTP_PORT.
+    # Compose не читает env_file для подстановки ${...}, поэтому внешний порт
+    # задаётся в .env рядом с этим файлом (шаблон — .env.example) или в окружении:
+    #   HLDB_HTTP_PORT=8080 docker compose up -d
+    ports:
+      - "${HLDB_HTTP_PORT:-80}:80"
+
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./backups:/app/backups
+      - ./public/icons:/app/public/icons
+      - ./public/assets/images:/app/public/assets/images
+
+    # NET_RAW нужен для ICMP-проверки, NET_BIND_SERVICE — для порта 80.
+    cap_add:
+      - NET_RAW
+      - NET_BIND_SERVICE
+
+    healthcheck:
+      test:
+        - CMD
+        - python3
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://127.0.0.1:80/api/health', timeout=3)"
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3

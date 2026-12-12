@@ -1,0 +1,14 @@
+{
+  "services": [
+    {
+      "name": "Demo web service",
+      "description": "Тестовый сервис — замените на свой",
+      "category": "web",
+      "host": "192.0.2.10",
+      "port": 8080,
+      "scheme": "http",
+      "path": "/",
+      "icon": "icons/nginx.svg"
+    }
+  ]
+}

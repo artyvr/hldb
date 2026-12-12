@@ -1,0 +1,24 @@
+[Unit]
+Description=HLDB — автономный дашборд локальных сервисов
+Documentation=file://@@INSTALL_DIR@@/readme.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@@SERVICE_USER@@
+Group=@@SERVICE_GROUP@@
+WorkingDirectory=@@INSTALL_DIR@@
+Environment=PYTHONUNBUFFERED=1
+Environment=HLDB_CONFIG=@@INSTALL_DIR@@/config/variables.env
+ExecStart=@@PYTHON@@ -m hldb
+Restart=always
+RestartSec=2
+KillSignal=SIGINT
+TimeoutStopSec=10
+NoNewPrivileges=yes
+ProtectSystem=full
+ReadWritePaths=@@INSTALL_DIR@@/data @@INSTALL_DIR@@/logs @@INSTALL_DIR@@/public/icons @@INSTALL_DIR@@/backups @@INSTALL_DIR@@/run
+
+[Install]
+WantedBy=multi-user.target

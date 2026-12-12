@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c0b0c">
+  <meta name="description" content="HLDB — автономная панель доступа к сервисам домашней сети">
+  <title>HLDB — локальные сервисы</title>
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+  <link rel="stylesheet" href="/assets/css/animations.css">
+  <link rel="stylesheet" href="/assets/css/responsive.css">
+</head>
+<body>
+  <div class="background" aria-hidden="true">
+    <span class="blob blob--one"></span>
+    <span class="blob blob--two"></span>
+    <span class="grid-lines"></span>
+  </div>
+
+  <main class="shell">
+    <section class="calendar" id="calendar" data-i18n-aria-label="calendar.aria" aria-label="Календарь дат">
+      <div class="calendar__viewport">
+        <div class="calendar__track" id="calendar-track"></div>
+      </div>
+    </section>
+
+    <header class="hero">
+      <div class="hero__heading" id="dashboard-heading" hidden>
+        <h1 class="hero__title" id="dashboard-title">Локальные сервисы</h1>
+        <p class="hero__subtitle" id="dashboard-subtitle">Панель доступа к сервисам домашней сети</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="summary" id="summary">
+          <span class="summary__item">
+            <span class="summary__dot summary__dot--online"></span>
+            <span id="count-online">–</span> <span data-i18n="app.online">онлайн</span>
+          </span>
+          <span class="summary__sep"></span>
+          <span class="summary__item"><span id="count-total">–</span> <span data-i18n="app.services">сервисов</span></span>
+          <span class="summary__sep"></span>
+          <div class="summary__actions">
+            <button class="button button--accent button--compact button--icon" id="add-service" type="button" data-i18n-title="toolbar.add" data-i18n-aria-label="toolbar.add" title="Добавить сервис" aria-label="Добавить сервис">
+              <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </button>
+            <button class="button button--ghost button--compact button--icon" id="refresh" type="button" data-i18n-title="toolbar.refresh" data-i18n-aria-label="toolbar.refreshAria" title="Проверить сервисы" aria-label="Повторно проверить доступность сервисов">
+              <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                <path d="M21 3v6h-6"/>
+              </svg>
+            </button>
+            <div class="search-control" id="search-panel" role="search">
+              <button class="button button--ghost button--compact button--icon search__toggle" id="search-services" type="button" data-i18n-title="toolbar.search" data-i18n-aria-label="toolbar.search" title="Поиск сервисов" aria-label="Поиск сервисов" aria-controls="search-field" aria-expanded="false">
+                <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"/>
+                  <path d="m20 20-3.2-3.2"/>
+                </svg>
+              </button>
+              <div class="search__field" id="search-field">
+                <input class="search__input" id="search-input" type="search" data-i18n-aria-label="toolbar.search" aria-label="Поиск сервисов" autocomplete="off" spellcheck="false">
+                <span class="search__status" id="search-status" aria-live="polite"></span>
+                <button class="button button--ghost button--icon search__clear" id="search-clear" type="button" data-i18n-title="toolbar.clearSearch" data-i18n-aria-label="toolbar.clearSearch" title="Очистить поиск" aria-label="Очистить поиск" hidden>
+                  <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6 6 18"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="button button--ghost button--icon toolbar__settings" id="open-settings" type="button" data-i18n-title="toolbar.settings" data-i18n-aria-label="toolbar.settingsAria" title="Настройки" aria-label="Настроить внешний вид дашборда">
+          <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="tiles" id="tiles" data-i18n-aria-label="tiles.listAria" aria-label="Список сервисов"></section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="dialog" id="service-dialog" aria-labelledby="dialog-title">
+    <button class="dialog__close" type="button" data-close data-i18n-aria-label="common.close" aria-label="Закрыть">&times;</button>
+    <h2 class="dialog__title" id="dialog-title" data-i18n="serviceDialog.addTitle">Добавить сервис</h2>
+    <p class="dialog__hint" id="dialog-hint" data-i18n="serviceDialog.addHint">Сервис будет сохранён в файл services.json</p>
+
+    <form class="form" id="service-form" novalidate>
+      <label class="field"><span data-i18n="serviceDialog.name">Название *</span><input name="name" required maxlength="80" data-i18n-placeholder="serviceDialog.namePlaceholder" placeholder="Например, Nextcloud"></label>
+      <label class="field"><span data-i18n="serviceDialog.description">Описание</span><input name="description" maxlength="120" data-i18n-placeholder="serviceDialog.descriptionPlaceholder" placeholder="Краткое описание"></label>
+      <label class="field">
+        <span data-i18n="serviceDialog.category">Категория</span>
+        <select name="category" id="service-category"></select>
+        <small class="field__hint" data-i18n="serviceDialog.categoryHint">Сервисы одной категории выводятся отдельной группой</small>
+      </label>
+      <div class="field-row">
+        <label class="field"><span data-i18n="serviceDialog.host">IP / хост *</span><input name="host" required maxlength="253" data-i18n-placeholder="serviceDialog.hostPlaceholder" placeholder="192.0.2.10"></label>
+        <label class="field field--small"><span data-i18n="serviceDialog.port">Порт</span><input name="port" type="number" min="1" max="65535" placeholder="80"></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span data-i18n="serviceDialog.scheme">Схема</span><select name="scheme"><option value="http">http</option><option value="https">https</option></select></label>
+        <label class="field"><span data-i18n="serviceDialog.path">Путь</span><input name="path" value="/" maxlength="200"></label>
+      </div>
+      <label class="field">
+        <span data-i18n="serviceDialog.icon">Иконка</span>
+        <input name="icon" list="icon-list" data-i18n-placeholder="serviceDialog.iconPlaceholder" placeholder="Например, nextcloud">
+        <datalist id="icon-list"></datalist>
+        <small class="field__hint" data-i18n="serviceDialog.iconHint">Если иконки нет локально, она будет скачана автоматически</small>
+      </label>
+      <p class="form-error" id="form-error" role="alert"></p>
+      <div class="form-actions">
+        <button class="button button--ghost" type="button" data-close data-i18n="common.cancel">Отмена</button>
+        <button class="button button--primary" type="submit" id="save-service" data-i18n="serviceDialog.save">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--settings" id="settings-dialog" aria-labelledby="settings-title">
+    <button class="dialog__close" type="button" data-settings-close data-i18n-aria-label="common.close" aria-label="Закрыть">&times;</button>
+    <h2 class="dialog__title" id="settings-title" data-i18n="settings.title">Настройки дашборда</h2>
+    <p class="dialog__hint" data-i18n="settings.hint">Изменения применяются сразу предпросмотром и сохраняются в data/settings.json</p>
+
+    <form class="form" id="settings-form" novalidate>
+      <div class="settings-tabs" role="tablist" data-i18n-aria-label="settings.tabsAria" aria-label="Разделы настроек">
+        <button class="settings-tab is-active" type="button" role="tab" id="tab-general" aria-controls="panel-general" aria-selected="true" data-settings-tab="general" data-i18n="settings.tabGeneral">Общее</button>
+        <button class="settings-tab" type="button" role="tab" id="tab-language" aria-controls="panel-language" aria-selected="false" tabindex="-1" data-settings-tab="language" data-i18n="settings.tabLanguage">Язык</button>
+        <button class="settings-tab" type="button" role="tab" id="tab-background" aria-controls="panel-background" aria-selected="false" tabindex="-1" data-settings-tab="background" data-i18n="settings.tabBackground">Фон</button>
+        <button class="settings-tab" type="button" role="tab" id="tab-colors" aria-controls="panel-colors" aria-selected="false" tabindex="-1" data-settings-tab="colors" data-i18n="settings.tabColors">Цвета</button>
+      </div>
+
+      <div class="settings-panels">
+        <div class="settings-panel is-active" id="panel-general" role="tabpanel" aria-labelledby="tab-general" data-settings-panel="general">
+          <label class="field field--checkbox">
+            <input type="checkbox" name="showHeading">
+            <span data-i18n="settings.showHeading">Показывать заголовок и подзаголовок на странице</span>
+          </label>
+          <label class="field"><span data-i18n="settings.titleLabel">Заголовок</span><input name="title" maxlength="120" data-i18n-placeholder="settings.titlePlaceholder" placeholder="Локальные сервисы"></label>
+          <label class="field"><span data-i18n="settings.subtitleLabel">Подзаголовок</span><input name="subtitle" maxlength="180" data-i18n-placeholder="settings.subtitlePlaceholder" placeholder="Панель доступа к сервисам домашней сети"></label>
+          <label class="field field--small"><span data-i18n="settings.refreshLabel">Интервал проверки, сек.</span><input name="refreshInterval" type="number" min="15" max="86400" step="1"></label>
+          <label class="field">
+            <span data-i18n="settings.iconRepo">Источник иконок</span>
+            <input name="iconRepo" type="text" inputmode="url" maxlength="500" placeholder="https://raw.githubusercontent.com/homarr-labs/dashboard-icons/main">
+            <small class="field__hint" data-i18n="settings.iconRepoHint">Базовый URL репозитория или шаблон с {name}, {ext} и {folder}. По умолчанию используется dashboard-icons.</small>
+          </label>
+        </div>
+
+        <div class="settings-panel" id="panel-language" role="tabpanel" aria-labelledby="tab-language" data-settings-panel="language" hidden>
+          <label class="field">
+            <span data-i18n="settings.languageLabel">Язык интерфейса</span>
+            <select name="language" id="settings-language"></select>
+            <small class="field__hint" data-i18n="settings.languageHint">Выберите язык интерфейса. Новый язык добавляется файлом в public/assets/js/i18n/locales.</small>
+          </label>
+        </div>
+
+        <div class="settings-panel" id="panel-background" role="tabpanel" aria-labelledby="tab-background" data-settings-panel="background" hidden>
+          <label class="field">
+            <span data-i18n="settings.backgroundLabel">Изображение фона</span>
+            <select name="background" id="settings-background"></select>
+            <small class="field__hint" data-i18n="settings.backgroundHint">По умолчанию используется assets/images/background.jpg</small>
+          </label>
+          <div class="background-upload">
+            <input type="file" id="settings-background-file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+            <button class="button button--ghost" type="button" id="settings-background-upload" data-i18n="settings.backgroundUpload">Загрузить изображение</button>
+            <small class="field__hint" id="settings-background-upload-hint">JPG, PNG или WebP до 10 МБ</small>
+          </div>
+          <label class="field">
+            <span class="field__label">
+              <span data-i18n="settings.backgroundBlur">Размытие фона</span>
+              <output class="field__value" id="settings-background-blur-value" for="settings-background-blur">14 px</output>
+            </span>
+            <input name="backgroundBlur" id="settings-background-blur" type="range" min="0" max="40" step="1" value="14">
+            <small class="field__hint" data-i18n="settings.backgroundBlurHint">0 — без размытия, 40 — максимальное</small>
+          </label>
+          <div class="background-preview" id="background-preview" role="img" data-i18n-aria-label="settings.backgroundPreviewAria" aria-label="Предпросмотр выбранного фона"></div>
+        </div>
+
+        <div class="settings-panel" id="panel-colors" role="tabpanel" aria-labelledby="tab-colors" data-settings-panel="colors" hidden>
+          <label class="field"><span data-i18n="settings.themeName">Название схемы</span><input name="themeName" id="settings-theme-name" maxlength="60" placeholder="lasthorizon"></label>
+          <p class="field__hint settings-panel__hint" id="template-description" data-i18n="settings.templateDescription">Шаблон цветовой схемы</p>
+          <div class="settings-actions">
+            <button class="button button--ghost" type="button" id="theme-from-background">
+              <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.7 5.7 3.7 9S14.5 18.3 12 21C9.5 18.3 8.3 15.3 8.3 12S9.5 5.7 12 3z"/>
+              </svg>
+              <span data-i18n="settings.generate">Создать из фона</span>
+            </button>
+            <button class="button button--ghost" type="button" id="theme-reset" data-i18n="settings.reset">Сбросить схему</button>
+          </div>
+          <div class="color-grid" id="settings-colors"></div>
+        </div>
+      </div>
+
+      <p class="form-error" id="settings-error" role="alert"></p>
+      <div class="form-actions form-actions--split">
+        <button class="button button--danger" type="button" id="settings-reset-all" data-i18n="settings.resetAll" data-i18n-title="settings.resetAllTitle" title="Сбросить все настройки приложения">Сбросить всё</button>
+        <div class="form-actions__primary">
+          <button class="button button--ghost" type="button" data-settings-close data-i18n="common.cancel">Отмена</button>
+          <button class="button button--primary" type="submit" id="save-settings" data-i18n="common.save">Сохранить</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="dialog dialog--month" id="calendar-dialog" aria-labelledby="calendar-month-title">
+    <button class="dialog__close" type="button" data-calendar-close data-i18n-aria-label="common.close" aria-label="Закрыть">&times;</button>
+
+    <div class="month-calendar__head">
+      <div class="month-calendar__heading">
+        <h2 class="dialog__title" id="calendar-month-title">Календарь</h2>
+        <p class="dialog__hint" data-i18n="calendar.month.hint">Выберите день, чтобы увидеть подробности</p>
+      </div>
+      <div class="month-calendar__nav">
+        <button class="button button--ghost button--icon button--compact" type="button" id="calendar-prev" data-i18n-title="calendar.month.prev" data-i18n-aria-label="calendar.month.prev" title="Предыдущий месяц" aria-label="Предыдущий месяц">
+          <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6"/>
+          </svg>
+        </button>
+        <button class="button button--ghost button--compact month-calendar__today-button" type="button" id="calendar-today" data-i18n="calendar.today">Сегодня</button>
+        <button class="button button--ghost button--icon button--compact" type="button" id="calendar-next" data-i18n-title="calendar.month.next" data-i18n-aria-label="calendar.month.next" title="Следующий месяц" aria-label="Следующий месяц">
+          <svg class="button__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="month-calendar__weekdays" id="calendar-weekdays" aria-hidden="true"></div>
+    <div class="month-calendar__grid" id="calendar-grid" data-i18n-aria-label="calendar.month.gridAria" aria-label="Календарь на месяц"></div>
+    <div class="month-calendar__detail" id="calendar-detail" aria-live="polite"></div>
+  </dialog>
+
+  <dialog class="dialog dialog--confirm" id="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-text">
+    <button class="dialog__close" type="button" data-confirm-cancel data-i18n-aria-label="common.close" aria-label="Закрыть">&times;</button>
+    <div class="confirm__head">
+      <span class="confirm__badge" id="confirm-icon" aria-hidden="true"></span>
+      <div class="confirm__body">
+        <h2 class="dialog__title" id="confirm-title" data-i18n="confirmDialog.deleteTitle">Удалить сервис?</h2>
+        <p class="dialog__hint" id="confirm-text" data-i18n="confirmDialog.message">Продолжить?</p>
+      </div>
+    </div>
+    <div class="confirm__actions">
+      <button class="button button--ghost" type="button" id="confirm-cancel" data-confirm-cancel data-i18n="common.cancel">Отмена</button>
+      <button class="button button--danger" type="button" id="confirm-accept" data-i18n="confirmDialog.delete">Удалить</button>
+    </div>
+  </dialog>
+
+  <noscript>
+    <p style="text-align:center;color:#c38b7b;padding:2rem">Для работы панели необходимо включить JavaScript. / JavaScript is required for the dashboard to work.</p>
+  </noscript>
+
+  <script type="module" src="/assets/js/main.js"></script>
+</body>
+</html>
