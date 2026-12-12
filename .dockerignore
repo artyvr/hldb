@@ -36,3 +36,4 @@ pyproject.toml
 Dockerfile
 .dockerignore
 docker-compose.yml
+docker-compose.hub.yml

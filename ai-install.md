@@ -218,6 +218,19 @@ PY
 `./public/assets/images` (включая загруженные фоны). Для ICMP в
 `docker-compose.yml` уже добавлены `NET_RAW` и `NET_BIND_SERVICE`.
 
+Если образ уже опубликован, вместо локальной сборки можно использовать
+`docker-compose.hub.yml`:
+
+```bash
+cp .env.example .env
+docker compose -f docker-compose.hub.yml pull
+docker compose -f docker-compose.hub.yml up -d
+```
+
+Тег задаётся в `HLDB_IMAGE_TAG`, репозиторий — в `HLDB_IMAGE_REPO`
+(по умолчанию `artyvr/hldb`). В этом варианте иконки и фоны хранятся в
+именованных томах `hldb-icons` и `hldb-backgrounds`.
+
 ## Готовый промпт для агента
 
 ```text

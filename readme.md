@@ -141,8 +141,8 @@ sudo ./install.sh
 
 Все параметры приложения вынесены в один файл — **`config/variables.env`**.
 Каталог установки, имя systemd-сервиса, пользователь, порт, пути и лимиты
-меняются там, без правки кода. `install.sh` читает этот же файл. Единственное
-исключение — внешний порт Docker-контейнера, он задаётся в `.env`.
+меняются там, без правки кода. `install.sh` читает этот же файл. Параметры
+Docker Compose (внешний порт и тег образа) задаются в `.env`.
 
 ```dotenv
 # Установка
@@ -200,10 +200,15 @@ HLDB_PING_TIMEOUT=2.5
 прочитать другой файл конфигурации, `HLDB_DEST` — устаревший синоним каталога
 установки, поддерживается для совместимости.
 
-Для Docker есть одна отдельная переменная — `HLDB_HTTP_PORT`. Это внешний порт
-контейнера; она не входит в `config/variables.env`, потому что Docker Compose не
-использует `env_file` для подстановки `${...}`. Шаблон лежит в `.env.example`,
-локальный файл `.env` в git не попадает.
+Для Docker есть отдельные переменные, которые читает Compose, а не приложение:
+
+- `HLDB_HTTP_PORT` — внешний порт контейнера;
+- `HLDB_IMAGE_REPO` и `HLDB_IMAGE_TAG` — репозиторий и тег готового образа
+  для `docker-compose.hub.yml`.
+
+Они не входят в `config/variables.env`, потому что Docker Compose не использует
+`env_file` для подстановки `${...}`. Шаблон лежит в `.env.example`, локальный
+файл `.env` в git не попадает.
 
 ### Перенос на другой компьютер
 
@@ -227,6 +232,7 @@ Docker — необязательный способ запуска. Устан�
   логи и данные;
 - `docker-compose.yml` — публикация порта, volume-каталоги, healthcheck и
   capabilities для ICMP;
+- `docker-compose.hub.yml` — то же самое для готового образа из Docker Hub.
 - `docker-entrypoint.sh` — создаёт недостающие каталоги и начальные
   `data/services.json` / `data/settings.json`.
 
@@ -257,13 +263,29 @@ docker compose build --pull     # пересобрать образ
 docker compose up -d            # применить обновление
 ```
 
-Если образ уже опубликован в Docker Hub (см.
-[Публикация Docker-образа](#публикация-docker-образа)), его можно скачать без
-локальной сборки:
+### Готовый образ из Docker Hub
+
+Если локальная сборка не нужна, используйте `docker-compose.hub.yml`. Он
+запускает опубликованный образ `artyvr/hldb`:
 
 ```bash
-docker pull <DOCKERHUB_USERNAME>/hldb:latest
+cp .env.example .env
+docker compose -f docker-compose.hub.yml pull
+docker compose -f docker-compose.hub.yml up -d
 ```
+
+По умолчанию берётся `artyvr/hldb:latest`. Чтобы закрепить версию, задайте тег
+в `.env` или в команде:
+
+```bash
+HLDB_IMAGE_TAG=3.0.0 docker compose -f docker-compose.hub.yml up -d
+```
+
+Данные, логи и резервные копии остаются в `./data`, `./logs`, `./backups`.
+Пользовательские иконки и фоны хранятся в именованных томах `hldb-icons` и
+`hldb-backgrounds`; при первом запуске в них копируются стандартные файлы из
+образа. Для доступа к этим файлам с хоста замените тома на bind-mount, как
+показано комментарием в compose-файле.
 
 ### Переменные и порты
 
@@ -439,8 +461,9 @@ hldb/
 │   └── docker-publish.yml      # публикация multi-arch образа в Docker Hub
 ├── Dockerfile                  # компактный образ Python 3 + Alpine
 ├── .dockerignore               # исключения из контекста сборки
-├── .env.example                # шаблон внешнего порта для Docker Compose
-├── docker-compose.yml          # запуск в Docker
+├── .env.example                # шаблон настроек Docker Compose
+├── docker-compose.yml          # запуск в Docker (локальная сборка)
+├── docker-compose.hub.yml      # запуск готового образа artyvr/hldb
 ├── docker-entrypoint.sh        # инициализация данных в контейнере
 ├── install.sh                  # основная установка/переустановка
 ├── reinstall.sh                # обёртка для ручной переустановки
@@ -771,8 +794,8 @@ Hub по тегам `v*.*.*` и вручную. Подробнее —
 
 - Проект использует только стандартную библиотеку Python 3.
 - Не добавляйте nginx, curl, pip-пакеты, Node.js и вызов `/usr/bin/ping`.
-- Все настройки приложения — в `config/variables.env`; внешний порт Docker —
-  в `.env` (шаблон `.env.example`).
+- Все настройки приложения — в `config/variables.env`; параметры Docker Compose
+  (порт и тег образа) — в `.env` (шаблон `.env.example`).
 - Пользовательские данные и секреты не коммитятся.
 - Подробности — в [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -844,7 +867,9 @@ Runtime-данные (`data/`, `logs/`, `backups/`, `dist/`), архивы и л
 
 Образ публикуется workflow `.github/workflows/docker-publish.yml` в Docker Hub
 под именем `<DOCKERHUB_USERNAME>/hldb`. Репозиторий `hldb` должен существовать
-в Docker Hub (или создаётся при первом push).
+в Docker Hub (или создаётся при первом push). Например, при логине `artyvr`
+образ называется `artyvr/hldb`; его запуск описан в
+[готовом образе из Docker Hub](#готовый-образ-из-docker-hub).
 
 Перед первым запуском добавьте в GitHub → **Settings → Secrets and variables →
 Actions**:
